@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LifeHub - Your Unified Life Management Platform</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Auth Section -->
+        <div id="auth-section" class="auth-container">
+            <div class="auth-card">
+                <div class="auth-header">
+                    <div class="logo">
+                        <span class="logo-icon">🏠</span>
+                        <h1>LifeHub</h1>
+                    </div>
+                    <p class="tagline">Your Unified Life Management Platform</p>
+                </div>
+                
+                <div class="auth-tabs">
+                    <button class="tab-btn active" data-tab="login">Login</button>
+                    <button class="tab-btn" data-tab="register">Register</button>
+                </div>
+                
+                <form id="login-form" class="auth-form">
+                    <div class="form-group">
+                        <label for="login-username">Username</label>
+                        <input type="text" id="login-username" name="username" required placeholder="Enter your username">
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">Password</label>
+                        <input type="password" id="login-password" name="password" required placeholder="Enter your password">
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">Login</button>
+                    <div id="login-error" class="error-message"></div>
+                </form>
+                
+                <form id="register-form" class="auth-form hidden">
+                    <div class="form-group">
+                        <label for="register-username">Username</label>
+                        <input type="text" id="register-username" name="username" required placeholder="Choose a username" minlength="3">
+                    </div>
+                    <div class="form-group">
+                        <label for="register-email">Email</label>
+                        <input type="email" id="register-email" name="email" required placeholder="Enter your email">
+                    </div>
+                    <div class="form-group">
+                        <label for="register-password">Password</label>
+                        <input type="password" id="register-password" name="password" required placeholder="Create a password" minlength="6">
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">Create Account</button>
+                    <div id="register-error" class="error-message"></div>
+                </form>
+            </div>
+        </div>
+        
+        <!-- Main Dashboard -->
+        <div id="dashboard-section" class="hidden">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-content">
+                    <div class="logo">
+                        <span class="logo-icon">🏠</span>
+                        <h1>LifeHub</h1>
+                    </div>
+                    <nav class="nav-tabs">
+                        <button class="nav-btn active" data-page="dashboard">Dashboard</button>
+                        <button class="nav-btn" data-page="reminders">Reminders</button>
+                        <button class="nav-btn" data-page="transactions">Transactions</button>
+                    </nav>
+                    <div class="user-menu">
+                        <span id="user-name" class="user-name"></span>
+                        <button id="logout-btn" class="btn btn-outline">Logout</button>
+                    </div>
+                </div>
+            </header>
+            
+            <!-- Dashboard Page -->
+            <main id="dashboard-page" class="main-content">
+                <!-- Suggestions Section -->
+                <section class="suggestions-section">
+                    <h2 class="section-title">Smart Suggestions</h2>
+                    <div id="suggestions-container" class="suggestions-grid">
+                        <div class="loading-spinner">Loading suggestions...</div>
+                    </div>
+                </section>
+                
+                <!-- Quick Actions -->
+                <section class="quick-actions-section">
+                    <h2 class="section-title">Quick Actions</h2>
+                    <div class="quick-actions-grid">
+                        <div class="action-card" data-category="grocery">
+                            <div class="action-icon grocery">🛒</div>
+                            <h3>Grocery</h3>
+                            <p>Order groceries from local stores</p>
+                        </div>
+                        <div class="action-card" data-category="food">
+                            <div class="action-icon food">🍔</div>
+                            <h3>Food Delivery</h3>
+                            <p>Order food from restaurants</p>
+                        </div>
+                        <div class="action-card" data-category="electricity">
+                            <div class="action-icon electricity">💡</div>
+                            <h3>Electricity Bill</h3>
+                            <p>Pay your electricity bill</p>
+                        </div>
+                        <div class="action-card" data-category="water">
+                            <div class="action-icon water">💧</div>
+                            <h3>Water Bill</h3>
+                            <p>Pay your water bill</p>
+                        </div>
+                        <div class="action-card" data-category="gas">
+                            <div class="action-icon gas">🔥</div>
+                            <h3>Gas Bill</h3>
+                            <p>Pay your gas bill</p>
+                        </div>
+                        <div class="action-card" data-category="internet">
+                            <div class="action-icon internet">📶</div>
+                            <h3>Internet Bill</h3>
+                            <p>Pay your internet bill</p>
+                        </div>
+                        <div class="action-card" data-category="mobile">
+                            <div class="action-icon mobile">📱</div>
+                            <h3>Mobile Recharge</h3>
+                            <p>Recharge your mobile</p>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Recent Transactions -->
+                <section class="recent-section">
+                    <div class="section-header">
+                        <h2 class="section-title">Recent Transactions</h2>
+                        <button class="btn btn-link" data-page="transactions">View All</button>
+                    </div>
+                    <div id="recent-transactions" class="transactions-list">
+                        <div class="loading-spinner">Loading transactions...</div>
+                    </div>
+                </section>
+            </main>
+            
+            <!-- Reminders Page -->
+            <main id="reminders-page" class="main-content hidden">
+                <section class="reminders-section">
+                    <div class="section-header">
+                        <h2 class="section-title">My Reminders</h2>
+                        <button id="add-reminder-btn" class="btn btn-primary">+ Add Reminder</button>
+                    </div>
+                    <div class="reminders-filters">
+                        <select id="reminder-filter-category" class="filter-select">
+                            <option value="">All Categories</option>
+                            <option value="general">General</option>
+                            <option value="bills">Bills</option>
+                            <option value="grocery">Grocery</option>
+                            <option value="health">Health</option>
+                            <option value="work">Work</option>
+                        </select>
+                        <select id="reminder-filter-status" class="filter-select">
+                            <option value="">All Status</option>
+                            <option value="false">Pending</option>
+                            <option value="true">Completed</option>
+                        </select>
+                    </div>
+                    <div id="reminders-container" class="reminders-list">
+                        <div class="loading-spinner">Loading reminders...</div>
+                    </div>
+                </section>
+            </main>
+            
+            <!-- Transactions Page -->
+            <main id="transactions-page" class="main-content hidden">
+                <section class="transactions-section">
+                    <div class="section-header">
+                        <h2 class="section-title">Transaction History</h2>
+                    </div>
+                    <div class="transactions-filters">
+                        <select id="transaction-filter-category" class="filter-select">
+                            <option value="">All Categories</option>
+                            <option value="grocery">Grocery</option>
+                            <option value="food">Food Delivery</option>
+                            <option value="electricity">Electricity</option>
+                            <option value="water">Water</option>
+                            <option value="gas">Gas</option>
+                            <option value="internet">Internet</option>
+                            <option value="mobile">Mobile</option>
+                        </select>
+                        <select id="transaction-filter-status" class="filter-select">
+                            <option value="">All Status</option>
+                            <option value="completed">Completed</option>
+                            <option value="failed">Failed</option>
+                        </select>
+                    </div>
+                    <div id="transactions-container" class="transactions-table-container">
+                        <div class="loading-spinner">Loading transactions...</div>
+                    </div>
+                    <div id="payment-stats" class="payment-stats">
+                        <div class="stat-card">
+                            <span class="stat-label">Total Spent</span>
+                            <span id="total-spent" class="stat-value">$0.00</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-label">Total Transactions</span>
+                            <span id="total-transactions" class="stat-value">0</span>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+        
+        <!-- Payment Modal -->
+        <div id="payment-modal" class="modal hidden">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 id="payment-modal-title">Make Payment</h2>
+                    <button class="modal-close">&times;</button>
+                </div>
+                <form id="payment-form" class="payment-form">
+                    <input type="hidden" id="payment-category" name="category">
+                    <div class="form-group">
+                        <label for="payment-provider">Service Provider</label>
+                        <select id="payment-provider" name="service_name" required>
+                            <option value="">Select Provider</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="payment-amount">Amount ($)</label>
+                        <input type="number" id="payment-amount" name="amount" required min="0.01" step="0.01" placeholder="Enter amount">
+                    </div>
+                    <div class="form-group">
+                        <label for="payment-description">Description (Optional)</label>
+                        <input type="text" id="payment-description" name="description" placeholder="Enter description">
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-outline modal-cancel">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Pay Now</button>
+                    </div>
+                    <div id="payment-error" class="error-message"></div>
+                    <div id="payment-success" class="success-message hidden"></div>
+                </form>
+            </div>
+        </div>
+        
+        <!-- Reminder Modal -->
+        <div id="reminder-modal" class="modal hidden">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 id="reminder-modal-title">Add Reminder</h2>
+                    <button class="modal-close">&times;</button>
+                </div>
+                <form id="reminder-form">
+                    <input type="hidden" id="reminder-id" name="id">
+                    <div class="form-group">
+                        <label for="reminder-title">Title</label>
+                        <input type="text" id="reminder-title" name="title" required placeholder="Enter reminder title">
+                    </div>
+                    <div class="form-group">
+                        <label for="reminder-description">Description</label>
+                        <textarea id="reminder-description" name="description" rows="3" placeholder="Enter description"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="reminder-due-date">Due Date</label>
+                        <input type="datetime-local" id="reminder-due-date" name="due_date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="reminder-category">Category</label>
+                        <select id="reminder-category" name="category">
+                            <option value="general">General</option>
+                            <option value="bills">Bills</option>
+                            <option value="grocery">Grocery</option>
+                            <option value="health">Health</option>
+                            <option value="work">Work</option>
+                        </select>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-outline modal-cancel">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Save Reminder</button>
+                    </div>
+                    <div id="reminder-error" class="error-message"></div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
